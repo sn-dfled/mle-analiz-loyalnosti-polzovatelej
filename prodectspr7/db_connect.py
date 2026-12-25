@@ -53,7 +53,6 @@ LEFT JOIN afisha.regions r ON c.region_id = r.region_id
 WHERE p.device_type_canonical IN ('mobile', 'desktop')
   AND e.event_type_main != 'фильм'
 ORDER BY p.user_id
-LIMIT 10
 '''
 # 5. Выгружаем в датафрейм
 df = pd.read_sql_query(query, con=engine)
